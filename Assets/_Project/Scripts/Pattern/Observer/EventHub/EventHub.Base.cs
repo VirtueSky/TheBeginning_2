@@ -7,14 +7,26 @@ namespace VirtueSky.Pattern
     /// <summary>
     /// Static event hub sử dụng Observer Pattern với type safety và IDisposable pattern.
     /// Hỗ trợ subscribe/publish events với hoặc không có parameter.
+    /// Key là enum <see cref="EventName"/> - zero allocation khi Raise/AddListener/RemoveListener.
     /// </summary>
     public static partial class EventHub
     {
         /// <summary>
-        /// Dictionary lưu trữ tất cả events với key là tên event và value là delegate.
+        /// Comparer riêng cho EventName để đảm bảo không boxing enum khi tra dictionary
+        /// (an toàn trên mọi phiên bản Unity / Mono / IL2CPP).
+        /// </summary>
+        private sealed class EventNameComparer : IEqualityComparer<EventName>
+        {
+            public bool Equals(EventName x, EventName y) => x == y;
+            public int GetHashCode(EventName obj) => (int)obj;
+        }
+
+        /// <summary>
+        /// Dictionary lưu trữ tất cả events với key là EventName và value là delegate.
         /// Sử dụng một dictionary duy nhất để quản lý cả Action và Action<T>.
         /// </summary>
-        private static readonly Dictionary<string, Delegate> eventDictionary = new Dictionary<string, Delegate>();
+        private static readonly Dictionary<EventName, Delegate> eventDictionary =
+            new Dictionary<EventName, Delegate>(new EventNameComparer());
 
         /// <summary>
         /// Clear tất cả subscriptions trong event hub.
@@ -25,7 +37,7 @@ namespace VirtueSky.Pattern
         /// ví dụ khi chuyển scene hoặc kết thúc game.
         /// </remarks>
         /// <example>
-        /// LiteEventHub.Clear(); // Remove all events
+        /// EventHub.Clear(); // Remove all events
         /// </example>
         public static void Clear()
         {
@@ -36,19 +48,16 @@ namespace VirtueSky.Pattern
         /// Clear tất cả subscriptions của một event cụ thể.
         /// Remove event key và tất cả handlers của nó khỏi dictionary.
         /// </summary>
-        /// <param name="key">Tên event cần clear</param>
+        /// <param name="eventName">Event cần clear</param>
         /// <remarks>
         /// Method này safe khi gọi với key không tồn tại (không throw exception).
         /// </remarks>
         /// <example>
-        /// LiteEventHub.Clear("OnGameStart"); // Remove specific event
+        /// EventName.CurrentLevelChanged.Clear(); // Remove specific event
         /// </example>
-        public static void Clear(string key)
+        public static void Clear(this EventName eventName)
         {
-            if (!string.IsNullOrEmpty(key))
-            {
-                eventDictionary.Remove(key);
-            }
+            eventDictionary.Remove(eventName);
         }
 
         /// <summary>
@@ -61,12 +70,9 @@ namespace VirtueSky.Pattern
             private Action handler;
 
             // Event key để biết unsubscribe từ event nào
-            private readonly string key;
+            private readonly EventName key;
 
-            /// <summary>
-            /// Constructor lưu lại key và handler để dùng khi Dispose.
-            /// </summary>
-            public Subscription(string key, Action handler)
+            public Subscription(EventName key, Action handler)
             {
                 this.key = key;
                 this.handler = handler;
@@ -74,28 +80,15 @@ namespace VirtueSky.Pattern
 
             /// <summary>
             /// Dispose unsubscribe handler khỏi event.
-            /// Sử dụng Interlocked.Exchange để đảm bảo thread-safe và idempotent.
+            /// Interlocked.Exchange đảm bảo thread-safe và idempotent (chỉ unsubscribe một lần).
             /// </summary>
-            /// <remarks>
-            /// - Gọi nhiều lần Dispose() vẫn safe (idempotent)
-            /// - Thread-safe với Interlocked.Exchange
-            /// - Chỉ unsubscribe một lần duy nhất
-            /// </remarks>
             public void Dispose()
             {
-                // Interlocked.Exchange atomically:
-                // 1. Lấy giá trị hiện tại của handler
-                // 2. Set handler = null
-                // 3. Trả về giá trị cũ
-                // Thread-safe operation, đảm bảo chỉ một thread có thể lấy được handler khác null
                 var handlerToRemove = Interlocked.Exchange(ref handler, null);
-
-                // Chỉ unsubscribe nếu handler chưa null (lần gọi Dispose đầu tiên)
                 if (handlerToRemove != null)
                 {
                     RemoveListener(key, handlerToRemove);
                 }
-                // Nếu handler đã null (Dispose lần 2+), không làm gì cả
             }
         }
 
@@ -109,12 +102,9 @@ namespace VirtueSky.Pattern
             private Action<T> handler;
 
             // Event key để biết unsubscribe từ event nào
-            private readonly string key;
+            private readonly EventName key;
 
-            /// <summary>
-            /// Constructor lưu lại key và handler để dùng khi Dispose.
-            /// </summary>
-            public Subscription(string key, Action<T> handler)
+            public Subscription(EventName key, Action<T> handler)
             {
                 this.key = key;
                 this.handler = handler;
@@ -122,28 +112,15 @@ namespace VirtueSky.Pattern
 
             /// <summary>
             /// Dispose unsubscribe handler khỏi event.
-            /// Sử dụng Interlocked.Exchange để đảm bảo thread-safe và idempotent.
+            /// Interlocked.Exchange đảm bảo thread-safe và idempotent (chỉ unsubscribe một lần).
             /// </summary>
-            /// <remarks>
-            /// - Gọi nhiều lần Dispose() vẫn safe (idempotent)
-            /// - Thread-safe với Interlocked.Exchange
-            /// - Chỉ unsubscribe một lần duy nhất
-            /// </remarks>
             public void Dispose()
             {
-                // Interlocked.Exchange atomically:
-                // 1. Lấy giá trị hiện tại của handler
-                // 2. Set handler = null
-                // 3. Trả về giá trị cũ
-                // Thread-safe operation, đảm bảo chỉ một thread có thể lấy được handler khác null
                 var handlerToRemove = Interlocked.Exchange(ref handler, null);
-
-                // Chỉ unsubscribe nếu handler chưa null (lần gọi Dispose đầu tiên)
                 if (handlerToRemove != null)
                 {
                     RemoveListener(key, handlerToRemove);
                 }
-                // Nếu handler đã null (Dispose lần 2+), không làm gì cả
             }
         }
     }

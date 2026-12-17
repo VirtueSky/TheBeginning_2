@@ -10,10 +10,10 @@ public class LiteEventHubAdvancedUsage : MonoBehaviour
     private void OnEnable()
     {
         // Subscribe to events and store subscriptions
-        subscriptions.Add(EventHub.AddListener("UI.Show", OnUIShow));
-        subscriptions.Add(EventHub.AddListener("UI.Hide", OnUIHide));
-        subscriptions.Add(EventHub.AddListener<string>("UI.UpdateText", OnUIUpdateText));
-        subscriptions.Add(EventHub.AddListener<PlayerData>("Player.DataChanged", OnPlayerDataChanged));
+        // Lưu ý: đây là event thật trong game, raise ở Update() sẽ kích hoạt cả listener thật.
+        subscriptions.Add(EventName.PopupHomeShowed.AddListener(OnUIShow));
+        subscriptions.Add(EventName.OffUIChanged.AddListener<bool>(OnOffUIChanged));
+        subscriptions.Add(EventName.None.AddListener<PlayerData>(OnPlayerDataChanged));
     }
 
     private void OnDisable()
@@ -27,14 +27,9 @@ public class LiteEventHubAdvancedUsage : MonoBehaviour
         Debug.Log("UI Shown");
     }
 
-    private void OnUIHide()
+    private void OnOffUIChanged(bool isOff)
     {
-        Debug.Log("UI Hidden");
-    }
-
-    private void OnUIUpdateText(string text)
-    {
-        Debug.Log($"UI Text updated: {text}");
+        Debug.Log($"Off UI: {isOff}");
     }
 
     private void OnPlayerDataChanged(PlayerData data)
@@ -47,15 +42,15 @@ public class LiteEventHubAdvancedUsage : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Alpha1))
         {
-            EventHub.Raise("UI.Show");
+            EventName.PopupHomeShowed.Raise();
         }
         else if (Input.GetKeyDown(KeyCode.Alpha2))
         {
-            EventHub.Raise("UI.Hide");
+            EventName.OffUIChanged.Raise(true);
         }
         else if (Input.GetKeyDown(KeyCode.Alpha3))
         {
-            EventHub.Raise("UI.UpdateText", "Hello from LiteEventHub!");
+            EventName.OffUIChanged.Raise(false);
         }
         else if (Input.GetKeyDown(KeyCode.Alpha4))
         {
@@ -65,7 +60,7 @@ public class LiteEventHubAdvancedUsage : MonoBehaviour
                 Health = 100,
                 Score = 1500
             };
-            EventHub.Raise("Player.DataChanged", playerData);
+            EventName.None.Raise(playerData);
         }
     }
 }
