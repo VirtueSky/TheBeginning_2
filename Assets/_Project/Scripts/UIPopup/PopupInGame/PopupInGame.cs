@@ -15,6 +15,7 @@ namespace Base.UI
         [SerializeField] private TextMeshProUGUI levelTypeText;
         [SerializeField] private SoundData musicInGame;
 
+        public override PopupLayer Layer => PopupLayer.Screen;
 
         protected override void OnBeforeShow()
         {

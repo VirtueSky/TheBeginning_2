@@ -29,8 +29,19 @@ namespace Base.Launcher
         {
             DontDestroyOnLoad(gameObject);
             Init();
-            LoadScene();
             EventName.PopupHomeShowed.AddListener(DestroyLoadingObject);
+        }
+
+        // Not in Awake: SceneLoader.Instance is assigned in SceneLoader.Awake, whose order is not guaranteed
+        private void Start()
+        {
+            LoadScene();
+        }
+
+        // EventHub is static: a leftover listener would outlive this object when Domain Reload is disabled
+        private void OnDestroy()
+        {
+            EventName.PopupHomeShowed.RemoveListener(DestroyLoadingObject);
         }
 
         void DestroyLoadingObject()

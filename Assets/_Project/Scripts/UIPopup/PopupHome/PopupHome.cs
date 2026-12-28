@@ -9,6 +9,8 @@ namespace Base.UI
     {
         [SerializeField] private SoundData musicHome;
 
+        public override PopupLayer Layer => PopupLayer.Screen;
+
         protected override void OnBeforeShow()
         {
             base.OnBeforeShow();

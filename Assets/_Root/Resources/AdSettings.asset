@@ -21,70 +21,140 @@ MonoBehaviour:
   useAdmob: 0
   useLevelPlay: 0
   enableTrackAdRevenue: 1
+  excuteCallbackOnMainThread: 1
   enableGDPR: 1
   enableGDPRTestMode: 1
+  appLovinInitDelay: 0
   sdkKey: 
+  useMaxInterstitialBackup: 0
+  useMaxRewardBackup: 0
+  maxBackupAdUnitExpireTime: 3600
   maxBannerAdUnit:
     androidId: 
     iOSId: 
+    isBlockAdRequest: 0
     size: 0
     position: 0
   maxInterstitialAdUnit:
     androidId: 
     iOSId: 
+    isBlockAdRequest: 0
+  maxInterstitialAdUnitBackup:
+    androidId: 
+    iOSId: 
+    isBlockAdRequest: 0
   maxRewardAdUnit:
     androidId: 
     iOSId: 
+    isBlockAdRequest: 0
+  maxRewardAdUnitBackup:
+    androidId: 
+    iOSId: 
+    isBlockAdRequest: 0
   maxAppOpenAdUnit:
     androidId: 
     iOSId: 
+    isBlockAdRequest: 0
     autoShow: 0
     timeBetweenFullScreenAd: 2
+  admobInitDelay: 0
+  admobInitTimeout: 10
+  useAdmobInterstitialBackup: 0
+  useAdmobRewardBackup: 0
+  admobBackupAdUnitExpireTime: 3600
   admobBannerAdUnit:
     androidId: ca-app-pub-3940256099942544/6300978111
     iOSId: 
+    isBlockAdRequest: 0
     size: 5
     position: 0
     useCollapsible: 0
     useTestId: 1
+    useAutoRefresh: 0
+    autoRefreshBufferSize: 2
+    autoRefreshRateInSeconds: 60
+    autoRefreshRateByAdSource: []
   admobInterstitialAdUnit:
     androidId: ca-app-pub-3940256099942544/1033173712
     iOSId: 
+    isBlockAdRequest: 0
     useTestId: 1
+    usePreload: 0
+    preloadBufferSize: 2
+  admobInterstitialAdUnitBackup:
+    androidId: 
+    iOSId: 
+    isBlockAdRequest: 0
+    useTestId: 0
+    usePreload: 0
+    preloadBufferSize: 2
   admobRewardAdUnit:
     androidId: ca-app-pub-3940256099942544/5224354917
     iOSId: 
+    isBlockAdRequest: 0
     useTestId: 1
+    usePreload: 0
+    preloadBufferSize: 2
+  admobRewardAdUnitBackup:
+    androidId: 
+    iOSId: 
+    isBlockAdRequest: 0
+    useTestId: 0
+    usePreload: 0
+    preloadBufferSize: 2
   admobRewardedInterstitialAdUnit:
     androidId: 
     iOSId: 
+    isBlockAdRequest: 0
     useTestId: 0
   admobAppOpenAdUnit:
     androidId: ca-app-pub-3940256099942544/9257395921
     iOSId: 
+    isBlockAdRequest: 0
     autoShow: 1
     timeBetweenFullScreenAd: 2
     useTestId: 1
   admobNativeOverlayAdUnit:
     androidId: 
     iOSId: 
+    isBlockAdRequest: 0
     useTestId: 0
   autoTrackingAdImpressionAdmob: 1
   admobEnableTestMode: 0
   admobDevicesTest: []
+  levelPlayInitDelay: 0
   androidAppKey: 
   iOSAppKey: 
   useTestAppKey: 0
   enableTestSuiteDefault: 0
+  useLevelPlayInterstitialBackup: 0
+  useLevelPlayRewardBackup: 0
+  levelPlayBackupAdUnitExpireTime: 3600
   levelPlayBannerAdUnit:
     androidId: 
     iOSId: 
+    isBlockAdRequest: 0
     size: 0
     position: 0
     isShowOnLoad: 0
+    isDestroyAdOnReload: 1
   levelPlayInterstitialAdUnit:
     androidId: 
     iOSId: 
+    isBlockAdRequest: 0
+    isDestroyAdOnReload: 1
+  levelPlayInterstitialAdUnitBackup:
+    androidId: 
+    iOSId: 
+    isBlockAdRequest: 0
+    isDestroyAdOnReload: 1
   levelPlayRewardAdUnit:
     androidId: 
     iOSId: 
+    isBlockAdRequest: 0
+    isDestroyAdOnReload: 1
+  levelPlayRewardAdUnitBackup:
+    androidId: 
+    iOSId: 
+    isBlockAdRequest: 0
+    isDestroyAdOnReload: 1

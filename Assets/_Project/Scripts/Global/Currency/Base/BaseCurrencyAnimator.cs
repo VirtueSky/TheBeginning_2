@@ -136,7 +136,9 @@ namespace Base.Global.Currency
         /// <param name="from">Vị trí nguồn để spawn animation</param>
         public async void AnimateCollection(int amount, Vector3 from)
         {
-            if (CurrentTarget == null)
+            // Giữ target từ đầu: popup có thể đóng (PopTarget) khi animation đang chạy
+            GameObject target = CurrentTarget;
+            if (target == null)
             {
                 Debug.LogWarning($"[{typeof(T).Name}] Target not set, skipping animation");
                 return;
@@ -165,7 +167,7 @@ namespace Base.Global.Currency
                 prefab.transform.localScale = Vector3.one * scale;
                 _activePrefabs.Add(prefab);
 
-                AnimatePrefabToTarget(prefab, () =>
+                AnimatePrefabToTarget(prefab, target, () =>
                 {
                     _activePrefabs.Remove(prefab);
                     prefab.DeSpawn();
@@ -175,7 +177,7 @@ namespace Base.Global.Currency
                     {
                         _hasPlayedSound = true;
                         PlayCollectSound();
-                        ScaleTargetIcon();
+                        ScaleTargetIcon(target);
                     }
 
                     if (!isFirstCoinMoveDone)
@@ -199,31 +201,39 @@ namespace Base.Global.Currency
         /// <summary>
         /// Animate một prefab từ position hiện tại đến target với two-phase motion.
         /// </summary>
-        private void AnimatePrefabToTarget(GameObject prefab, Action onComplete)
+        private void AnimatePrefabToTarget(GameObject prefab, GameObject target, Action onComplete)
         {
             // Phase 1: Random offset gần source
             Vector3 nearPosition = prefab.transform.position + (Vector3)Random.insideUnitCircle * offsetNear;
             
             Tween.Create(prefab.transform.position, nearPosition, durationNear).WithEase(easeNear).WithOnComplete(() =>
             {
-                Tween.Create(prefab.transform.position, CurrentTarget.transform.position, durationTarget).WithEase(easeTarget).WithOnComplete(onComplete).BindToPosition(prefab.transform);
+                // Target đã bị destroy: vẫn phải complete để despawn coin và báo OnMoveAllCoinDone
+                if (target == null)
+                {
+                    onComplete?.Invoke();
+                    return;
+                }
+
+                Tween.Create(prefab.transform.position, target.transform.position, durationTarget).WithEase(easeTarget).WithOnComplete(onComplete).BindToPosition(prefab.transform);
             }).BindToPosition(prefab.transform);
         }
 
         /// <summary>
         /// Scale target icon với bounce effect.
         /// </summary>
-        private void ScaleTargetIcon()
+        private void ScaleTargetIcon(GameObject target)
         {
-            if (CurrentTarget == null) return;
+            if (target == null) return;
 
-            Vector3 originalScale = CurrentTarget.transform.localScale;
+            Vector3 originalScale = target.transform.localScale;
             Vector3 bounceScale = originalScale * 1.2f;
             
             Tween.Create(originalScale, bounceScale, durationTarget).WithEase(Ease.OutBack).WithOnComplete(() =>
             {
-                Tween.Create(bounceScale, originalScale, durationTarget).WithEase(Ease.InBack).BindToLocalScale(CurrentTarget.transform);
-            }).BindToLocalScale(CurrentTarget.transform);
+                if (target == null) return;
+                Tween.Create(bounceScale, originalScale, durationTarget).WithEase(Ease.InBack).BindToLocalScale(target.transform);
+            }).BindToLocalScale(target.transform);
         }
 
         /// <summary>

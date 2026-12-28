@@ -15,7 +15,8 @@ public class DailyRewardItem : MonoBehaviour
 
     public Image greenTick;
 
-    // public Image backgroundClaim;
+    [Tooltip("Optional highlight shown when the reward can be claimed")]
+    public Image backgroundClaim;
     public Image backgroundCanNotClaim;
     public Image backgroundLock;
     public Image iconItem;
@@ -40,7 +41,7 @@ public class DailyRewardItem : MonoBehaviour
 
     public void SetDefaultUI()
     {
-        // backgroundClaim.gameObject.SetActive(false);
+        if (backgroundClaim) backgroundClaim.gameObject.SetActive(false);
         backgroundCanNotClaim.gameObject.SetActive(false);
         greenTick.gameObject.SetActive(false);
         backgroundLock.gameObject.SetActive(false);
@@ -97,7 +98,7 @@ public class DailyRewardItem : MonoBehaviour
                 greenTick.gameObject.SetActive(true);
                 break;
             case DailyRewardItemState.ReadyToClaim:
-                //backgroundClaim.gameObject.SetActive(true);
+                if (backgroundClaim) backgroundClaim.gameObject.SetActive(true);
                 break;
             case DailyRewardItemState.NotClaim:
                 backgroundLock.gameObject.SetActive(true);

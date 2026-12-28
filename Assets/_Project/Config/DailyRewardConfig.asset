@@ -14,228 +14,228 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   listDailyRewardData:
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 6adf8a50987b7fd4e82f9c97fb6064b8, type: 3}
     skinID: 
     value: 50
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 6adf8a50987b7fd4e82f9c97fb6064b8, type: 3}
     skinID: 
     value: 100
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 88effb9ac8a02ff45b4f51696d5c4cc8, type: 3}
     skinID: 
     value: 200
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 88effb9ac8a02ff45b4f51696d5c4cc8, type: 3}
     skinID: 
     value: 300
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 5db5516b17c04c34a9624cfcfb22a501, type: 3}
     skinID: 
     value: 400
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 5db5516b17c04c34a9624cfcfb22a501, type: 3}
     skinID: 
     value: 500
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 680b6c0af8676954a8dc598993d2801f, type: 3}
     skinID: 
     value: 1000
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 6adf8a50987b7fd4e82f9c97fb6064b8, type: 3}
     skinID: 
     value: 50
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 6adf8a50987b7fd4e82f9c97fb6064b8, type: 3}
     skinID: 
     value: 100
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 88effb9ac8a02ff45b4f51696d5c4cc8, type: 3}
     skinID: 
     value: 200
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 88effb9ac8a02ff45b4f51696d5c4cc8, type: 3}
     skinID: 
     value: 300
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 5db5516b17c04c34a9624cfcfb22a501, type: 3}
     skinID: 
     value: 400
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 5db5516b17c04c34a9624cfcfb22a501, type: 3}
     skinID: 
     value: 500
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 680b6c0af8676954a8dc598993d2801f, type: 3}
     skinID: 
     value: 1000
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 6adf8a50987b7fd4e82f9c97fb6064b8, type: 3}
     skinID: 
     value: 50
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 6adf8a50987b7fd4e82f9c97fb6064b8, type: 3}
     skinID: 
     value: 100
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 88effb9ac8a02ff45b4f51696d5c4cc8, type: 3}
     skinID: 
     value: 200
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 88effb9ac8a02ff45b4f51696d5c4cc8, type: 3}
     skinID: 
     value: 300
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 5db5516b17c04c34a9624cfcfb22a501, type: 3}
     skinID: 
     value: 400
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 5db5516b17c04c34a9624cfcfb22a501, type: 3}
     skinID: 
     value: 500
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 680b6c0af8676954a8dc598993d2801f, type: 3}
     skinID: 
     value: 1000
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 6adf8a50987b7fd4e82f9c97fb6064b8, type: 3}
     skinID: 
     value: 50
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 6adf8a50987b7fd4e82f9c97fb6064b8, type: 3}
     skinID: 
     value: 100
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 88effb9ac8a02ff45b4f51696d5c4cc8, type: 3}
     skinID: 
     value: 200
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 88effb9ac8a02ff45b4f51696d5c4cc8, type: 3}
     skinID: 
     value: 300
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 5db5516b17c04c34a9624cfcfb22a501, type: 3}
     skinID: 
     value: 400
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 5db5516b17c04c34a9624cfcfb22a501, type: 3}
     skinID: 
     value: 500
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 680b6c0af8676954a8dc598993d2801f, type: 3}
     skinID: 
     value: 1000
   listDailyRewardDataLoop:
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 6adf8a50987b7fd4e82f9c97fb6064b8, type: 3}
     skinID: 
     value: 1000
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 6adf8a50987b7fd4e82f9c97fb6064b8, type: 3}
     skinID: 
     value: 1000
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 88effb9ac8a02ff45b4f51696d5c4cc8, type: 3}
     skinID: 
     value: 1000
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 88effb9ac8a02ff45b4f51696d5c4cc8, type: 3}
     skinID: 
     value: 1000
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 5db5516b17c04c34a9624cfcfb22a501, type: 3}
     skinID: 
     value: 1000
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 5db5516b17c04c34a9624cfcfb22a501, type: 3}
     skinID: 
     value: 1000
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 680b6c0af8676954a8dc598993d2801f, type: 3}
     skinID: 
     value: 1000
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 6adf8a50987b7fd4e82f9c97fb6064b8, type: 3}
     skinID: 
     value: 1000
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 6adf8a50987b7fd4e82f9c97fb6064b8, type: 3}
     skinID: 
     value: 1000
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 88effb9ac8a02ff45b4f51696d5c4cc8, type: 3}
     skinID: 
     value: 1000
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 88effb9ac8a02ff45b4f51696d5c4cc8, type: 3}
     skinID: 
     value: 1000
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 5db5516b17c04c34a9624cfcfb22a501, type: 3}
     skinID: 
     value: 1000
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 5db5516b17c04c34a9624cfcfb22a501, type: 3}
     skinID: 
     value: 1000
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 680b6c0af8676954a8dc598993d2801f, type: 3}
     skinID: 
     value: 1000
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 6adf8a50987b7fd4e82f9c97fb6064b8, type: 3}
     skinID: 
     value: 1000
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 6adf8a50987b7fd4e82f9c97fb6064b8, type: 3}
     skinID: 
     value: 1000
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 88effb9ac8a02ff45b4f51696d5c4cc8, type: 3}
     skinID: 
     value: 1000
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 88effb9ac8a02ff45b4f51696d5c4cc8, type: 3}
     skinID: 
     value: 1000
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 5db5516b17c04c34a9624cfcfb22a501, type: 3}
     skinID: 
     value: 1000
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 5db5516b17c04c34a9624cfcfb22a501, type: 3}
     skinID: 
     value: 1000
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 680b6c0af8676954a8dc598993d2801f, type: 3}
     skinID: 
     value: 1000
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 6adf8a50987b7fd4e82f9c97fb6064b8, type: 3}
     skinID: 
     value: 1000
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 6adf8a50987b7fd4e82f9c97fb6064b8, type: 3}
     skinID: 
     value: 1000
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 88effb9ac8a02ff45b4f51696d5c4cc8, type: 3}
     skinID: 
     value: 1000
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 88effb9ac8a02ff45b4f51696d5c4cc8, type: 3}
     skinID: 
     value: 1000
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 5db5516b17c04c34a9624cfcfb22a501, type: 3}
     skinID: 
     value: 1000
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 5db5516b17c04c34a9624cfcfb22a501, type: 3}
     skinID: 
     value: 1000
   - dailyRewardType: 0
-    icon: {fileID: 21300042, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    icon: {fileID: 21300000, guid: 680b6c0af8676954a8dc598993d2801f, type: 3}
     skinID: 
     value: 1000
   enableSetData: 0

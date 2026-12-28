@@ -26,10 +26,23 @@ namespace Base.Game
         // Addressables handles kept alive while popup instances exist, released on destroy
         private readonly Dictionary<Type, AsyncOperationHandle<GameObject>> _handles = new Dictionary<Type, AsyncOperationHandle<GameObject>>();
 
-        private int index = 1;
+        // Sorting: screens [0..99] < nav bar [100] < popups [200..]
+        public const int ScreenBaseOrder = 0;
+        public const int NavBarOrder = 100;
+        public const int PopupBaseOrder = 200;
+
+        /// <summary>Raised when the visible screen changes; null when no screen is visible.</summary>
+        public static event Action<UIPopup> OnScreenChanged;
+
+        private UIPopup currentScreen;
+        private bool isSwitching;
+
+        // Id of the latest "hide all" request, so a slow loading screen can't replace a newer one
+        private int latestRequest;
 
         private async UniTaskVoid InternalShow<T>(bool isHideAll = true, Action showPopupCompleted = null, Action<UIPopup> setup = null)
         {
+            int request = isHideAll ? ++latestRequest : latestRequest;
             UIPopup popup;
             try
             {
@@ -41,7 +54,8 @@ namespace Base.Game
                 return;
             }
 
-            if (popup == null || popup.isActiveAndEnabled) return;
+            if (popup == null || popup.IsShowing) return;
+            if (isHideAll && popup.Layer == PopupLayer.Screen && request != latestRequest) return;
 
             // Init data before Show() so OnBeforeShow can use it
             try
@@ -53,13 +67,60 @@ namespace Base.Game
                 Debug.LogException(e);
             }
 
-            if (isHideAll)
+            // Notify once after the switch instead of once per hidden popup
+            isSwitching = true;
+            try
             {
-                InternalHideAll();
+                if (isHideAll)
+                {
+                    InternalHideAll();
+                }
+
+                popup.canvas.sortingOrder = GetNextOrder(popup.Layer);
+                popup.Show();
+            }
+            finally
+            {
+                isSwitching = false;
+                RefreshCurrentScreen();
             }
 
-            popup.Show();
             showPopupCompleted?.Invoke();
+        }
+
+        /// <summary>
+        /// Order right above the popups currently active in the same layer.
+        /// </summary>
+        private int GetNextOrder(PopupLayer layer)
+        {
+            int order = layer == PopupLayer.Screen ? ScreenBaseOrder : PopupBaseOrder;
+            foreach (var popup in _container.Values)
+            {
+                if (popup != null && popup.isActiveAndEnabled && popup.Layer == layer)
+                {
+                    order = Mathf.Max(order, popup.canvas.sortingOrder + 1);
+                }
+            }
+
+            return order;
+        }
+
+        private void RefreshCurrentScreen()
+        {
+            if (isSwitching) return;
+            UIPopup screen = null;
+            foreach (var popup in _container.Values)
+            {
+                if (popup != null && popup.Layer == PopupLayer.Screen && popup.IsShowing)
+                {
+                    screen = popup;
+                    break;
+                }
+            }
+
+            if (screen == currentScreen) return;
+            currentScreen = screen;
+            OnScreenChanged?.Invoke(screen);
         }
 
         private async UniTask<UIPopup> GetOrCreate(Type type)
@@ -129,7 +190,7 @@ namespace Base.Game
             UIPopup popupInstance = Instantiate(popupPrefab, parentContainer);
             // Keep hidden until Show() is called
             popupInstance.gameObject.SetActive(false);
-            popupInstance.canvas.sortingOrder = index++;
+            popupInstance.HideStarted += RefreshCurrentScreen;
             _container[type] = popupInstance;
             return popupInstance;
         }

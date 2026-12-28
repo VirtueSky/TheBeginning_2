@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 using VirtueSky.Inspector;
@@ -68,6 +69,15 @@ namespace Base.UI
         private Vector3 defaultScale;
         private Vector3 defaultLocalEuler;
         private bool isHiding;
+
+        /// <summary>Sorting layer of this popup, see <see cref="PopupLayer"/>.</summary>
+        public virtual PopupLayer Layer => PopupLayer.Popup;
+
+        /// <summary>True from Show() until Hide() is called (false while the hide animation is running).</summary>
+        public bool IsShowing => isActiveAndEnabled && !isHiding;
+
+        /// <summary>Raised when Hide() starts, before the hide animation.</summary>
+        public event Action HideStarted;
 
         private bool ConditionShowMove =>
             useAnimation && useShowAnimation && showAnimationType == ShowAnimationType.Move;
@@ -153,6 +163,7 @@ namespace Base.UI
             CacheDefault();
             StopTweens();
             OnBeforeHide();
+            HideStarted?.Invoke();
             if (!CanAnimateHide)
             {
                 FinishHide();
@@ -263,6 +274,15 @@ namespace Base.UI
             }
         }
 #endif
+    }
+
+    public enum PopupLayer
+    {
+        /// <summary>Overlay drawn above screens and the nav bar (Setting, DailyReward, Win...).</summary>
+        Popup,
+
+        /// <summary>Full screen page drawn below the nav bar (Home, Shop, InGame...).</summary>
+        Screen
     }
 
     public enum ShowAnimationType
