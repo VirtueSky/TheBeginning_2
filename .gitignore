@@ -81,3 +81,6 @@ crashlytics-build.properties
 /[Aa]ssets/_Root/[Ee]ditor/[Ff]inderCache.meta
 .saicode
 Docs
+.claude
+.codex
+.agents
