@@ -1,3 +1,4 @@
+using Base.ShopSystem;
 using UnityEngine;
 using VirtueSky.Inspector;
 
@@ -6,11 +7,11 @@ namespace Base.Services
     [HideMonoScript]
     public class ItemSkinShopInitialization : ServiceInitialization
     {
-        [SerializeField] private ItemConfig itemConfig;
+        [SerializeField] private ShopConfig shopConfig;
 
         public override void Initialization()
         {
-            itemConfig.Initialize();
+            Shop.Init(shopConfig);
         }
     }
 }

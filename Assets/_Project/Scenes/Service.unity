@@ -420,7 +420,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c569c9ba5464e41b2f197ed86ae19b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemConfig: {fileID: 11400000, guid: bf6201b4097e66c43983ff56f832ac35, type: 2}
+  shopConfig: {fileID: 11400000, guid: e8a3082c1e6dd9845815d63254cec6f0, type: 2}
 --- !u!114 &431478661
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -476,7 +476,6 @@ MonoBehaviour:
   consoleInGamePrefab: {fileID: 8478324341984481285, guid: 118ad1c12eaa22746b564562f7f985e9,
     type: 3}
   gameConfig: {fileID: 11400000, guid: fc010066eec5ef24eb9fa923867c670f, type: 2}
-  itemConfig: {fileID: 11400000, guid: bf6201b4097e66c43983ff56f832ac35, type: 2}
   iconTool: {fileID: 21300000, guid: 2d8be02cedaf05d4086f421a7bd95109, type: 3}
   iconAds: {fileID: 21300000, guid: 36c9f1d626150294ab77f0c9aa120fef, type: 3}
   iconLevel: {fileID: 21300000, guid: c1469ad627c1b494cbd24e4874f63442, type: 3}

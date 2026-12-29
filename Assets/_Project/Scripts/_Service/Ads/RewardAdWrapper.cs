@@ -12,19 +12,32 @@ namespace Base.Services
         {
         }
 
-        bool Conditions()
+        bool Conditions(AdUnit ad)
         {
-            return Advertising.RewardAd(AdMediation.Admob).IsReady() && !UserData.IsOffRewardAdsDebug;
+            return ad != null && ad.IsReady() && !UserData.IsOffRewardAdsDebug;
         }
 
-        public void Show(Action completed = null, Action skipped = null, Action displayed = null, Action closed = null)
+        /// <param name="notReady">Ads chưa tải xong hoặc không hiển thị được</param>
+        public void Show(Action completed = null, Action skipped = null, Action displayed = null, Action closed = null,
+            Action notReady = null)
         {
-            if (Conditions())
+#if UNITY_EDITOR
+            // SDK không hiển thị ads trong Editor: coi như xem xong, bật "Is Off Reward" để thử trường hợp chưa có ads
+            if (UserData.IsOffRewardAdsDebug) notReady?.Invoke();
+            else completed?.Invoke();
+#else
+            AdUnit ad = Advertising.RewardAd(AdMediation.Admob);
+            if (!Conditions(ad))
             {
-                Advertising.RewardAd(AdMediation.Admob).Show().OnCompleted(completed).OnSkipped(skipped)
-                    .OnDisplayed(adsInfo => displayed?.Invoke())
-                    .OnClosed(info => closed?.Invoke());
+                notReady?.Invoke();
+                return;
             }
+
+            ad.Show().OnCompleted(completed).OnSkipped(skipped)
+                .OnDisplayed(adsInfo => displayed?.Invoke())
+                .OnClosed(info => closed?.Invoke())
+                .OnFailedToDisplay(error => notReady?.Invoke());
+#endif
         }
     }
 }

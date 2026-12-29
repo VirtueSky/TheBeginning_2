@@ -52,24 +52,6 @@ namespace Base.Data
             set => GameData.Set(Constant.PROGRESS_AMOUNT, value);
         }
 
-        public static bool IsItemEquipped(string itemIdentity)
-        {
-            return GameData.Get($"{Constant.EQUIP_ITEM}_{IdItemUnlocked}", false);
-        }
-
-        public static void SetItemEquipped(string itemIdentity, bool isEquipped = true)
-        {
-            GameData.Set($"{Constant.EQUIP_ITEM}_{IdItemUnlocked}", isEquipped);
-        }
-
-        public static string IdItemUnlocked = "";
-
-        public static bool IsItemUnlocked
-        {
-            get => GameData.Get($"{Constant.UNLOCK_ITEM}_{IdItemUnlocked}", false);
-            set => GameData.Set($"{Constant.UNLOCK_ITEM}_{IdItemUnlocked}", value);
-        }
-
         #endregion
 
 

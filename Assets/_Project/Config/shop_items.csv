@@ -1,0 +1,13 @@
+id,type,name,buy_type,price
+player_01,PlayerSkin,Rookie,Default,0
+player_02,PlayerSkin,Ninja,Coin,500
+player_03,PlayerSkin,Pirate,Coin,1000
+player_04,PlayerSkin,Knight,Coin,2000
+player_05,PlayerSkin,Robot,Ads,0
+player_06,PlayerSkin,Astronaut,Ads,0
+weapon_01,WeaponSkin,Wood Sword,Default,0
+weapon_02,WeaponSkin,Steel Sword,Coin,500
+weapon_03,WeaponSkin,Candy Hammer,Coin,1000
+weapon_04,WeaponSkin,Magic Wand,Coin,2000
+weapon_05,WeaponSkin,Gold Bow,Ads,0
+weapon_06,WeaponSkin,Blaster,Ads,0

@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3ff26daaf654b042b5a92ea30325c64, type: 3}
+  m_Name: ShopConfig
+  m_EditorClassIdentifier: 
+  csv: {fileID: 4900000, guid: 0b17c4445cdb1214ab1c044cbbf1c5a4, type: 3}
+  rewardAd: {fileID: 11400000, guid: b32d1ca5bbddc462ca93f4316f47c0d2, type: 2}
+  icons:
+  - {fileID: 21300000, guid: 3aeeb464848a9ce48b3981fdf395fd0d, type: 3}
+  - {fileID: 21300000, guid: 3066fb941d3c2b74bb34aedb568eddb8, type: 3}
+  - {fileID: 21300000, guid: d959debe36f332745811ab1a56aab70f, type: 3}
+  - {fileID: 21300000, guid: cd50c76b3a4b97f4585dd3603cc34640, type: 3}
+  - {fileID: 21300000, guid: bb9104a3d3c1a034682028ff390662d3, type: 3}
+  - {fileID: 21300000, guid: d1137409e2e6e0c43a1881bd61d3ea44, type: 3}
+  - {fileID: 21300000, guid: f9f59b1ecdd5c784f8b57ce34d440759, type: 3}
+  - {fileID: 21300000, guid: 1cc8af58425f0374085e7c4ff27f819e, type: 3}
+  - {fileID: 21300000, guid: 3fd371fe9d1246b408b9fb2ea2e2858d, type: 3}
+  - {fileID: 21300000, guid: be2f1f110acc96d44a56a48c5615a626, type: 3}
+  - {fileID: 21300000, guid: d542ba942dc503c4d8da588b9160c7da, type: 3}
+  - {fileID: 21300000, guid: 6db3d5231b4e84944aa35d6e14e257b4, type: 3}
