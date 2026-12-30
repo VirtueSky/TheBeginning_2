@@ -40,6 +40,11 @@ namespace VirtueSky.RemoteConfigGenerated
         public static int InterTimeGap = 30;
         [RemoteConfigField(Key = "start_level_show_inter")]
         public static int StartLevelShowInter = 15;
+        [RemoteConfigField(Key = "achievement_enable")]
+        public static bool AchievementEnable = true;
+        /// <summary>Nội dung đầy đủ của achievements.csv. Rỗng thì dùng file trong build.</summary>
+        [RemoteConfigField(Key = "achievement_csv")]
+        public static string AchievementCsv = "";
        
     }
 }

@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32caa446f5084f82b55897185b74c9ec, type: 3}
+  m_Name: AchievementConfig
+  m_EditorClassIdentifier: 
+  csv: {fileID: 4900000, guid: e20a7a50396c43fa913cea576bb28a43, type: 3}
+  ownedSkinCoin: 1000
+  icons:
+  - {fileID: 21300000, guid: 5d0e4244d191b294fabc0602bf878850, type: 3}
+  - {fileID: 21300000, guid: 44690d9b995b0a748977c98bafd752af, type: 3}
+  - {fileID: 21300000, guid: cf78546bf5fc6e149a6d1aa9c2d07c46, type: 3}
+  - {fileID: 21300000, guid: 9c9fd81f4087db5448ecae6fd1274b5a, type: 3}
+  - {fileID: 21300000, guid: 01ae17c436d93444ca5d59e7cf19507c, type: 3}
+  - {fileID: 21300000, guid: 9747936eabda01a4084705d9dfd8ec16, type: 3}
+  - {fileID: 21300000, guid: 6db8668f768704a45967966351be20f9, type: 3}

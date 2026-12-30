@@ -23,6 +23,15 @@ public class Constant
     public const string GAMEOBJECT_SHOW = "GAMEOBJECT_SHOW";
     public const string PERCENT_WIN_GIFT = "PERCENT_WIN_GIFT";
 
+    // Achievement
+    public const string ACHIEVEMENT_STAT = "ACH_STAT";
+    public const string ACHIEVEMENT_CLAIMED = "ACH_CLAIMED";
+    public const string ACHIEVEMENT_NOTIFIED = "ACH_NOTIFIED";
+    public const string ACHIEVEMENT_LAST_LOGIN = "ACH_LAST_LOGIN";
+    public const string ACHIEVEMENT_STREAK = "ACH_STREAK";
+    public const string ACHIEVEMENT_IN_LEVEL = "ACH_IN_LEVEL";
+    public const string ACHIEVEMENT_IMPORTED = "ACH_IMPORTED";
+
     // Ads
     public const string ADS_COUNTER = "ADS_COUNTER";
 

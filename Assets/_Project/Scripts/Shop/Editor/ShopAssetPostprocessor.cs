@@ -39,7 +39,7 @@ namespace Base.ShopSystem.Editor
             if (changed) Sync();
         }
 
-        [MenuItem("The Beginning/Shop/Validate")]
+        [MenuItem("TheBeginning_2/Shop/Validate", priority = 200)]
         private static void Sync()
         {
             var config = AssetDatabase.LoadAssetAtPath<ShopConfig>(ConfigPath);

@@ -45,6 +45,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 68b72b1d2dc805a4ab2c3f9bccb6a620
+    m_Address: PopupAchievement
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 813a9cef4af4e4a4c91638583b5577d4
     m_Address: PopupShop
     m_ReadOnly: 0

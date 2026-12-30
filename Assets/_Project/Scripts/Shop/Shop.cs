@@ -54,6 +54,9 @@ namespace Base.ShopSystem
         public static bool IsUnlocked(ShopItem item) =>
             item.BuyType == BuyType.Default || GameData.Get(UnlockKey(item), false);
 
+        /// <summary>Số món đã mở khoá của mọi loại, tính cả món Default.</summary>
+        public static int UnlockedCount => items.FindAll(IsUnlocked).Count;
+
         #endregion
 
         #region Hành động

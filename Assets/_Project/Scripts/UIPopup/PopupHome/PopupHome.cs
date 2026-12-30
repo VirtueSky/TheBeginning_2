@@ -42,5 +42,10 @@ namespace Base.UI
         {
             PopupManager.Show<PopupLeaderboard>(false);
         }
+
+        public void OnClickAchievement()
+        {
+            PopupManager.Show<PopupAchievement>(false);
+        }
     }
 }

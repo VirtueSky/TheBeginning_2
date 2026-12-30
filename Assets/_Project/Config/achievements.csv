@@ -1,0 +1,21 @@
+id,group,tier,stat,target,reward_type,reward,title,desc
+win_level_1,win_level,1,LevelWin,10,Coin,200,Conqueror,Win {target} levels
+win_level_2,win_level,2,LevelWin,50,Coin,500,Conqueror,Win {target} levels
+win_level_3,win_level,3,LevelWin,200,Coin,1000,Conqueror,Win {target} levels
+win_level_4,win_level,4,LevelWin,1000,Coin,3000,Conqueror,Win {target} levels
+reach_level_1,reach_level,1,LevelReached,20,Coin,300,Climber,Reach level {target}
+reach_level_2,reach_level,2,LevelReached,100,Skin,weapon_05,Climber,Reach level {target}
+reach_level_3,reach_level,3,LevelReached,300,Coin,1500,Climber,Reach level {target}
+win_streak_1,win_streak,1,WinStreak,5,Coin,200,Win Streak,Win {target} levels in a row
+win_streak_2,win_streak,2,WinStreak,15,Coin,500,Win Streak,Win {target} levels in a row
+win_streak_3,win_streak,3,WinStreak,30,Coin,1000,Win Streak,Win {target} levels in a row
+login_1,login,1,LoginDay,3,Coin,200,Regular,Play on {target} different days
+login_2,login,2,LoginDay,7,Coin,500,Regular,Play on {target} different days
+login_3,login,3,LoginDay,30,Coin,1500,Regular,Play on {target} different days
+daily_reward_1,daily_reward,1,DailyRewardClaim,7,Coin,300,Gift Hunter,Claim {target} daily rewards
+daily_reward_2,daily_reward,2,DailyRewardClaim,30,Skin,player_06,Gift Hunter,Claim {target} daily rewards
+skin_1,skin,1,SkinUnlock,3,Coin,200,Fashionista,Own {target} skins
+skin_2,skin,2,SkinUnlock,6,Coin,500,Fashionista,Own {target} skins
+skin_3,skin,3,SkinUnlock,10,Coin,1000,Fashionista,Own {target} skins
+coin_spent_1,coin_spent,1,CoinSpent,1000,Coin,200,Big Spender,Spend {target} coins
+coin_spent_2,coin_spent,2,CoinSpent,5000,Coin,500,Big Spender,Spend {target} coins
