@@ -40,32 +40,6 @@ namespace Base.UI
         [SerializeField] private AnimationCurve displayRankCurve;
         [SerializeField] private List<LeaderboardElementView> slots = new List<LeaderboardElementView>();
 
-        [SerializeField] private LeaderboardElementColor colorRank1 = new(new Color(1f, 0.82f, 0f),
-            new Color(0.44f, 0.33f, 0f),
-            new Color(0.99f, 0.96f, 0.82f),
-            new Color(1f, 0.55f, 0.01f),
-            new Color(0.47f, 0.31f, 0f));
-
-        [SerializeField] private LeaderboardElementColor colorRank2 = new(new Color(0.79f, 0.84f, 0.91f),
-            new Color(0.29f, 0.4f, 0.6f),
-            new Color(0.94f, 0.94f, 0.94f),
-            new Color(0.45f, 0.54f, 0.56f),
-            new Color(0.18f, 0.31f, 0.48f));
-
-        [SerializeField] private LeaderboardElementColor colorRank3 = new(new Color(0.8f, 0.59f, 0.31f),
-            new Color(0.34f, 0.23f, 0.09f),
-            new Color(1f, 0.82f, 0.57f),
-            new Color(0.3f, 0.22f, 0.12f),
-            new Color(0.4f, 0.25f, 0.1f));
-
-        [SerializeField] private LeaderboardElementColor colorRankYou = new(new Color(0.47f, 0.76f, 0.92f),
-            new Color(0.08f, 0.53f, 0.71f),
-            new Color(0.09f, 0.53f, 0.71f),
-            new Color(0.22f, 0.58f, 0.85f),
-            new Color(0.08f, 0.27f, 0.42f));
-
-        [SerializeField] private LeaderboardElementColor colorOutRank = new();
-
         private LeaderboardData _allTimeData = new("alltime_data");
         private LeaderboardData _weeklyData = new("weekly_data");
         private Dictionary<string, Dictionary<string, object>> _userLeaderboardData = new();
@@ -345,24 +319,10 @@ namespace Base.UI
             for (int i = 0; i < pageData.Count; i++)
             {
                 slots[i].Init(pageData[i].Rank + 1, pageData[i].PlayerName.Split('#')[0], (int)pageData[i].Score,
-                    ColorDivision(pageData[i].Rank + 1, pageData[i].PlayerId),
                     pageData[i].PlayerId.Equals(AuthenticationService.Instance.PlayerId));
                 slots[i].gameObject.SetActive(true);
                 yield return new WaitForSeconds(displayRankCurve.Evaluate(i / (float)pageData.Count));
             }
-        }
-
-        private LeaderboardElementColor ColorDivision(int rank, string playerId)
-        {
-            if (playerId.Equals(AuthenticationService.Instance.PlayerId)) return colorRankYou;
-
-            return rank switch
-            {
-                1 => colorRank1,
-                2 => colorRank2,
-                3 => colorRank3,
-                _ => colorOutRank
-            };
         }
     }
 }
