@@ -1,0 +1,5 @@
+<linker>
+    <!-- Các kiểu dữ liệu JSON chỉ được tạo qua reflection, không giữ lại thì IL2CPP sẽ cắt mất -->
+    <assembly fullname="Base.LiveEvent.Core" preserve="all"/>
+    <assembly fullname="Base.LiveEvent.Events" preserve="all"/>
+</linker>

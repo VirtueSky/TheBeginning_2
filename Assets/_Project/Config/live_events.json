@@ -1,0 +1,51 @@
+{
+  "events": [
+    {
+      "id": "level_rush",
+      "type": "milestone",
+      "title": "Level Rush",
+      "enabled": true,
+      "start": "2026-12-28T00:00:00Z",
+      "durationHours": 144,
+      "repeatHours": 168,
+      "claimHours": 24,
+      "unlockLevel": 1,
+      "priority": 10,
+      "join": "auto",
+      "theme": "milestone_default",
+      "params": {
+        "signal": "level_won",
+        "desc": "Win {target} levels",
+        "steps": [
+          { "target": 3, "rewards": [ { "type": "coin", "value": "200" } ] },
+          { "target": 8, "rewards": [ { "type": "coin", "value": "400" } ] },
+          { "target": 15, "rewards": [ { "type": "coin", "value": "800" } ] },
+          { "target": 25, "rewards": [ { "type": "coin", "value": "1000" }, { "type": "skin", "value": "player_04" } ] }
+        ]
+      }
+    },
+    {
+      "id": "lava_streak",
+      "type": "win_streak",
+      "title": "Lava Streak",
+      "enabled": true,
+      "start": "2026-12-30T00:00:00Z",
+      "durationHours": 72,
+      "repeatHours": 168,
+      "claimHours": 24,
+      "unlockLevel": 1,
+      "priority": 20,
+      "join": "manual",
+      "theme": "win_streak_default",
+      "params": {
+        "desc": "Win {target} in a row",
+        "onLose": "reset",
+        "steps": [
+          { "wins": 2, "rewards": [ { "type": "coin", "value": "100" } ] },
+          { "wins": 4, "rewards": [ { "type": "coin", "value": "300" } ] },
+          { "wins": 7, "rewards": [ { "type": "coin", "value": "1000" } ] }
+        ]
+      }
+    }
+  ]
+}

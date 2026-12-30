@@ -72,6 +72,9 @@ namespace Base.Services
                 {
                     debugView.page.Init(iconNext, iconBack, iconWin, iconLose, iconInput, iconOke);
                 });
+            // Live event page
+            initPage.AddPageLinkButton<LiveEventDebugPage>("Live Event Debug", icon: iconTool,
+                onLoad: debugView => { debugView.page.Init(iconNext, iconWin, iconLose, iconBack); });
             // Add system analysis page
             initPage.AddPageLinkButton<SystemAnalysisDebugPage>("System analysis", icon: iconAnalysis, onLoad:
                 debugView => { debugView.page.Init(iconFps, iconRam, iconAudio, iconAdvanced); });

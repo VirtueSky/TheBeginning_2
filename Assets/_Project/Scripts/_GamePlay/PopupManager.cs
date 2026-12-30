@@ -20,8 +20,9 @@ namespace Base.Game
 
         private readonly Dictionary<Type, UIPopup> _container = new Dictionary<Type, UIPopup>();
 
-        // Popups currently being loaded -> shared task so concurrent calls don't create duplicates
-        private readonly Dictionary<Type, UniTask<UIPopup>> _loading = new Dictionary<Type, UniTask<UIPopup>>();
+        // Popups currently being loaded -> shared source so concurrent calls don't create duplicates.
+        // Must be a completion source: a preserved UniTask can't be awaited by several callers while still pending
+        private readonly Dictionary<Type, UniTaskCompletionSource<UIPopup>> _loading = new Dictionary<Type, UniTaskCompletionSource<UIPopup>>();
 
         // Addressables handles kept alive while popup instances exist, released on destroy
         private readonly Dictionary<Type, AsyncOperationHandle<GameObject>> _handles = new Dictionary<Type, AsyncOperationHandle<GameObject>>();
@@ -132,20 +133,33 @@ namespace Base.Game
                 _container.Remove(type);
             }
 
-            if (!_loading.TryGetValue(type, out UniTask<UIPopup> task))
+            if (!_loading.TryGetValue(type, out UniTaskCompletionSource<UIPopup> source))
             {
-                task = LoadAndCreate(type).Preserve();
-                _loading[type] = task;
+                source = new UniTaskCompletionSource<UIPopup>();
+                _loading[type] = source;
+                LoadShared(type, source).Forget();
             }
 
+            return await source.Task;
+        }
+
+        /// <summary>
+        /// Load once and hand the result to every waiting caller, in call order. Null if loading failed.
+        /// </summary>
+        private async UniTaskVoid LoadShared(Type type, UniTaskCompletionSource<UIPopup> source)
+        {
+            UIPopup popup = null;
             try
             {
-                return await task;
+                popup = await LoadAndCreate(type);
             }
-            finally
+            catch (Exception e)
             {
-                _loading.Remove(type);
+                Debug.LogException(e);
             }
+
+            _loading.Remove(type);
+            source.TrySetResult(popup);
         }
 
         private async UniTask<UIPopup> LoadAndCreate(Type type)

@@ -45,6 +45,12 @@ namespace VirtueSky.RemoteConfigGenerated
         /// <summary>Nội dung đầy đủ của achievements.csv. Rỗng thì dùng file trong build.</summary>
         [RemoteConfigField(Key = "achievement_csv")]
         public static string AchievementCsv = "";
+        /// <summary>False: tắt toàn bộ live event.</summary>
+        [RemoteConfigField(Key = "live_event_enable")]
+        public static bool LiveEventEnable = true;
+        /// <summary>Nội dung đầy đủ của live_events.json. Rỗng thì dùng file trong build.</summary>
+        [RemoteConfigField(Key = "live_event_config")]
+        public static string LiveEventConfig = "";
        
     }
 }

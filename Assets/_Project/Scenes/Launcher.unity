@@ -239,6 +239,11 @@ PrefabInstance:
       propertyPath: m_CullingMask.m_Bits
       value: 128
       objectReference: {fileID: 0}
+    - target: {fileID: 7087716323558494712, guid: 1e099c5bc40014134b6060f655971b8a,
+        type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 8506436363057203264, guid: 1e099c5bc40014134b6060f655971b8a,
         type: 3}
       propertyPath: m_LocalPosition.x

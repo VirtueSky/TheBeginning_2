@@ -32,6 +32,11 @@ public class Constant
     public const string ACHIEVEMENT_IN_LEVEL = "ACH_IN_LEVEL";
     public const string ACHIEVEMENT_IMPORTED = "ACH_IMPORTED";
 
+    // Live event
+    public const string LIVE_EVENT_IN_LEVEL = "LIVE_EVENT_IN_LEVEL";
+    public const string LIVE_EVENT_SEEN = "LIVE_EVENT_SEEN";
+    public const string LIVE_EVENT_DEBUG_OFFSET = "LIVE_EVENT_DEBUG_OFFSET";
+
     // Ads
     public const string ADS_COUNTER = "ADS_COUNTER";
 
